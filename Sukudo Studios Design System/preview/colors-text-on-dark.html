@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#1A1A2E;font-family:var(--font-sans);}
+  .card{padding:24px;}
+  .legend{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#A855F7;font-weight:600;margin-bottom:18px;}
+  .stack{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;}
+  .row{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:10px;}
+  .row .l{font-weight:600;font-size:14px;}
+  .row .h{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:rgba(255,255,255,0.5);}
+  .headline{color:#FFFFFF;}
+  .body{color:#B4B4C0;}
+  .muted{color:#6B7280;}
+  .accent{color:#A855F7;}
+  .grad{background:linear-gradient(135deg,#7C3AED,#E879A8,#60A5FA);-webkit-background-clip:text;background-clip:text;color:transparent;}
+</style></head>
+<body><div class="card">
+  <div class="legend">Text colors on dark</div>
+  <div class="stack">
+    <div class="row"><span class="l headline">Headline white</span><span class="h">#FFFFFF</span></div>
+    <div class="row"><span class="l body">Body grey</span><span class="h">#B4B4C0</span></div>
+    <div class="row"><span class="l muted">Muted caption</span><span class="h">#6B7280</span></div>
+    <div class="row"><span class="l accent">Accent purple</span><span class="h">#A855F7</span></div>
+    <div class="row" style="grid-column:1 / -1;"><span class="l" style="font-size:20px;font-weight:700;">One <span class="grad">story</span>, many <span class="grad">languages</span></span><span class="h">gradient fill</span></div>
+  </div>
+</div></body></html>

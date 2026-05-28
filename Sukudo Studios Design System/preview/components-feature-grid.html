@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#1A1A2E;font-family:var(--font-sans);color:#fff;}
+  .card{padding:24px;}
+  .legend{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#A855F7;font-weight:600;margin-bottom:14px;}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+  .feat{position:relative;background:#2D2D3A;border-radius:16px;padding:18px;border:1px solid transparent;background-clip:padding-box;}
+  .feat::before{content:"";position:absolute;inset:0;border-radius:16px;padding:1px;background:linear-gradient(135deg,#7C3AED,#E879A8,#60A5FA);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;}
+  .feat h4{margin:0 0 6px;font-size:14px;font-weight:700;color:#A855F7;}
+  .feat p{margin:0;font-size:11px;line-height:1.5;color:#B4B4C0;}
+  .feat .ic{position:absolute;right:14px;top:14px;width:18px;height:18px;border:1.5px solid #fff;border-radius:4px;opacity:0.8;}
+</style></head>
+<body><div class="card">
+  <div class="legend">Feature card — 2×3 grid, gradient hairline</div>
+  <div class="grid">
+    <div class="feat"><div class="ic"></div><h4>High Volume</h4><p>3–5 day delivery, in-house team.</p></div>
+    <div class="feat"><div class="ic"></div><h4>Quick Revisions</h4><p>Defined feedback loops, no long back-and-forth.</p></div>
+    <div class="feat"><div class="ic"></div><h4>Premium Quality</h4><p>Studio-grade output, transparent pricing.</p></div>
+    <div class="feat"><div class="ic"></div><h4>In-House Talent</h4><p>Voice artists, writers, engineers in one roof.</p></div>
+    <div class="feat"><div class="ic"></div><h4>Deep Localisation</h4><p>Slang, references, natural dialogue per market.</p></div>
+    <div class="feat"><div class="ic"></div><h4>TPN-Certified</h4><p>Secure workflows for sensitive content.</p></div>
+  </div>
+</div></body></html>

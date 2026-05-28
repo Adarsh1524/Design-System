@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#1A1A2E;font-family:var(--font-sans);color:#fff;}
+  .card{padding:28px;}
+  .legend{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#A855F7;font-weight:600;margin-bottom:18px;}
+  .row{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;}
+  .box{aspect-ratio:1/1;background:#2D2D3A;border:1px solid rgba(255,255,255,0.1);display:flex;align-items:flex-end;justify-content:center;padding:8px;}
+  .box span{font-family:ui-monospace,Menlo,monospace;font-size:10px;color:#fff;}
+  .box.r-xs{border-radius:4px;}
+  .box.r-sm{border-radius:8px;}
+  .box.r-md{border-radius:16px;}
+  .box.r-lg{border-radius:24px;}
+  .box.r-xl{border-radius:32px;}
+  .box.r-full{border-radius:9999px;}
+  .name{margin-top:8px;text-align:center;font-weight:600;font-size:11px;}
+</style></head>
+<body><div class="card">
+  <div class="legend">Border radius — 16 is the workhorse</div>
+  <div class="row">
+    <div><div class="box r-xs"><span>4</span></div><div class="name">xs</div></div>
+    <div><div class="box r-sm"><span>8</span></div><div class="name">sm</div></div>
+    <div><div class="box r-md"><span>16</span></div><div class="name">md ★</div></div>
+    <div><div class="box r-lg"><span>24</span></div><div class="name">lg</div></div>
+    <div><div class="box r-xl"><span>32</span></div><div class="name">xl</div></div>
+    <div><div class="box r-full"><span>∞</span></div><div class="name">full</div></div>
+  </div>
+</div></body></html>

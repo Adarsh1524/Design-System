@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#0F0F1A;font-family:var(--font-sans);color:#fff;}
+  .card{padding:24px;}
+  .row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+  .sw{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);}
+  .sw .chip{aspect-ratio:1.5/1;}
+  .sw .meta{padding:10px 12px;background:#161623;}
+  .sw .name{font-weight:600;font-size:12px;color:#fff;letter-spacing:0.02em;}
+  .sw .hex{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8A8A9A;margin-top:2px;}
+  .legend{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#A855F7;font-weight:600;margin-bottom:14px;}
+</style></head>
+<body><div class="card">
+  <div class="legend">Backgrounds — dark canvas tokens</div>
+  <div class="row">
+    <div class="sw"><div class="chip" style="background:#1A1A2E"></div><div class="meta"><div class="name">bg-primary</div><div class="hex">#1A1A2E</div></div></div>
+    <div class="sw"><div class="chip" style="background:#2D2D3A"></div><div class="meta"><div class="name">bg-secondary</div><div class="hex">#2D2D3A</div></div></div>
+    <div class="sw"><div class="chip" style="background:#3A3A4A"></div><div class="meta"><div class="name">bg-elevated</div><div class="hex">#3A3A4A</div></div></div>
+    <div class="sw"><div class="chip" style="background:#FAFAFA"></div><div class="meta"><div class="name">bg-light</div><div class="hex">#FAFAFA</div></div></div>
+    <div class="sw"><div class="chip" style="background:#F5F0EB"></div><div class="meta"><div class="name">bg-light-warm</div><div class="hex">#F5F0EB</div></div></div>
+  </div>
+</div></body></html>

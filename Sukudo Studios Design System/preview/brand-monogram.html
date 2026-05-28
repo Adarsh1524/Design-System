@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#1A1A2E;font-family:var(--font-sans);color:#fff;}
+  .card{padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;}
+  .legend{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#A855F7;font-weight:600;margin-bottom:14px;grid-column:1 / -1;}
+  .demo{background:#1A1A2E;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:30px;display:grid;place-items:center;height:160px;}
+  .demo.inv{background:#FAFAFA;}
+  .demo img{max-width:100%;max-height:100%;object-fit:contain;}
+  .demo.inv img{filter:invert(1);}
+  .caption{font-size:11px;color:#6B7280;text-align:center;margin-top:10px;}
+</style></head>
+<body><div class="card">
+  <div class="legend">SG monogram — on dark / on light</div>
+  <div>
+    <div class="demo"><img src="../assets/logo-monogram.svg" alt="SG monogram on dark" style="filter:invert(1) brightness(1.2);height:90px;"></div>
+    <div class="caption">On dark — invert to white</div>
+  </div>
+  <div>
+    <div class="demo inv"><img src="../assets/logo-monogram.svg" alt="SG monogram on light" style="height:90px;"></div>
+    <div class="caption">On light — keep black</div>
+  </div>
+</div></body></html>

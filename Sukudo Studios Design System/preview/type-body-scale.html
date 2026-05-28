@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#1A1A2E;font-family:var(--font-sans);color:#fff;}
+  .card{padding:28px;}
+  .legend{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#A855F7;font-weight:600;margin-bottom:18px;}
+  .scale > div{display:grid;grid-template-columns:1fr 130px;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+  .scale > div:last-child{border-bottom:0;}
+  .scale .m{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#6B7280;text-align:right;}
+  .body-lg{font-size:20px;font-weight:400;color:#B4B4C0;line-height:1.5;}
+  .body{font-size:16px;font-weight:400;color:#B4B4C0;line-height:1.5;}
+  .caption{font-size:12px;font-weight:500;color:#6B7280;}
+  .eyebrow{font-size:12px;font-weight:600;color:#A855F7;text-transform:uppercase;letter-spacing:0.12em;}
+</style></head>
+<body><div class="card">
+  <div class="legend">Body & utility scale</div>
+  <div class="scale">
+    <div><span class="body-lg">Body Large — for deck paragraphs</span><span class="m">22/1.5  400</span></div>
+    <div><span class="body">Body — for web paragraphs and chips</span><span class="m">18/1.5  400</span></div>
+    <div><span class="caption">Caption — metadata, footer text</span><span class="m">13/1.4  500</span></div>
+    <div><span class="eyebrow">Eyebrow — section labels</span><span class="m">14 600 +0.12em</span></div>
+  </div>
+</div></body></html>

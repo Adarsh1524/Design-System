@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#1A1A2E;font-family:var(--font-sans);color:#fff;}
+  .card{padding:28px;}
+  .legend{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#A855F7;font-weight:600;margin-bottom:18px;}
+  .stack{display:flex;flex-direction:column;gap:14px;}
+  .demo{padding:24px 28px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:18px;}
+  .demo.dark{background:#1A1A2E;}
+  .demo.gradient{background:linear-gradient(135deg,#2D2D3A,#3a2a4a 50%,#2D2D3A);}
+  .demo img{height:42px;}
+  .demo.dark img{filter:invert(1) brightness(1.2);}
+  .demo .caption{margin-left:auto;font-size:11px;color:#6B7280;}
+</style></head>
+<body><div class="card">
+  <div class="legend">Wordmark lockup — variations</div>
+  <div class="stack">
+    <div class="demo dark"><img src="../assets/logo-wordmark.svg" alt="Full lockup"><span class="caption">SG + Sukudo Studios — primary</span></div>
+    <div class="demo gradient"><img src="../assets/wordmark-gradient.png" alt="Wordmark gradient" style="filter:none;"><span class="caption">Light-purple gradient fade</span></div>
+  </div>
+</div></body></html>

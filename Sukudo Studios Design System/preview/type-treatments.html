@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#1A1A2E;font-family:var(--font-sans);color:#fff;}
+  .card{padding:28px;}
+  .legend{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#A855F7;font-weight:600;margin-bottom:18px;}
+  .row{display:grid;grid-template-columns:1fr;gap:18px;}
+  .demo{font-size:32px;font-weight:700;line-height:1.12;letter-spacing:-0.01em;color:#fff;}
+  .grad{
+    background:linear-gradient(135deg,#7C3AED,#E879A8,#60A5FA);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+  }
+  .small-eyebrow{display:block;font-size:14px;font-weight:400;color:#B4B4C0;line-height:1.4;margin-bottom:4px;letter-spacing:0;text-transform:none;}
+  .blur-word{
+    color:transparent;
+    background:linear-gradient(135deg,#7C3AED,#E879A8,#60A5FA);
+    -webkit-background-clip:text;background-clip:text;
+    filter:blur(7px);
+    font-weight:800;
+    -webkit-text-fill-color:transparent;
+  }
+  .stat-mix{display:flex;align-items:baseline;gap:14px;}
+  .stat-mix .big{font-size:64px;font-weight:800;line-height:0.9;letter-spacing:-0.03em;}
+  .stat-mix .small{font-size:18px;color:#B4B4C0;font-weight:500;line-height:1.4;max-width:280px;}
+  .note{margin-top:14px;font-size:12px;color:#6B7280;line-height:1.55;}
+</style></head>
+<body><div class="card">
+  <div class="legend">Headline treatments — three signatures</div>
+  <div class="row">
+    <div class="demo">
+      Your next <span class="grad">10M views</span> are trapped.
+    </div>
+    <div class="demo">
+      <span class="small-eyebrow">You don't need translation —</span>
+      you need a <span class="grad">Localization Partner</span>.
+    </div>
+    <div class="demo">
+      Your next 10M views are trapped behind a <span class="blur-word">language barrier</span>.
+    </div>
+  </div>
+  <div class="note">
+    <b style="color:#fff;">1.</b> Single-noun gradient fill on the hero keyword. <b style="color:#fff;">2.</b> Setup line at body weight, payoff at hero weight with gradient noun. <b style="color:#fff;">3.</b> Blurred reveal — gradient text mosaic'd out, the "barrier" you're stuck behind.
+  </div>
+</div></body></html>

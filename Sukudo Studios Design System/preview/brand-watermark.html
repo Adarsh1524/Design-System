@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#1A1A2E;font-family:var(--font-sans);color:#fff;}
+  .card{padding:28px;}
+  .legend{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#A855F7;font-weight:600;margin-bottom:18px;}
+  .stack{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .wm{position:relative;border-radius:12px;border:1px solid rgba(255,255,255,0.08);height:160px;overflow:hidden;}
+  .wm.dark{background:#1A1A2E;}
+  .wm.light{background:#fff;}
+  .wm img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-15deg);width:80%;opacity:0.18;}
+  .wm.light img{opacity:0.6;}
+  .caption{font-size:11px;color:#6B7280;text-align:center;margin-top:10px;}
+</style></head>
+<body><div class="card">
+  <div class="legend">"Dubbed by Sukudo Studios" watermark</div>
+  <div class="stack">
+    <div>
+      <div class="wm dark"><img src="../assets/watermark-white-80.png" alt="80% white watermark"></div>
+      <div class="caption">80% white — over content video</div>
+    </div>
+    <div>
+      <div class="wm light"><img src="../assets/watermark-white-20.png" alt="20% white watermark" style="filter:invert(1) opacity(0.5);"></div>
+      <div class="caption">20% — subtle ID overlay</div>
+    </div>
+  </div>
+</div></body></html>

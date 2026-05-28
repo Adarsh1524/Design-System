@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#1A1A2E;font-family:var(--font-sans);color:#fff;}
+  .card{padding:28px;}
+  .legend{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#A855F7;font-weight:600;margin-bottom:18px;}
+  .table{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);}
+  .table .row{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;align-items:center;padding:12px 18px;border-top:1px solid rgba(255,255,255,0.08);font-size:13px;}
+  .table .row:first-child{border-top:0;background:rgba(124,58,237,0.12);font-weight:600;color:#A855F7;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;}
+  .col-lbl{font-weight:700;color:#fff;}
+  .dot{display:inline-flex;align-items:center;gap:6px;font-size:12px;}
+  .dot::before{content:"";width:10px;height:10px;border-radius:50%;}
+  .dot.s::before{background:#4ADE80;}
+  .dot.w::before{background:#FB923C;}
+  .dot.e::before{background:#EF4444;}
+</style></head>
+<body><div class="card">
+  <div class="legend">Comparison table — strong / inconsistent / weak</div>
+  <div class="table">
+    <div class="row"><span>Capability</span><span>Sukudo</span><span>Vendor A</span><span>Vendor B</span></div>
+    <div class="row"><span class="col-lbl">Turnaround</span><span class="dot s">3–5 days</span><span class="dot w">2 weeks</span><span class="dot e">6+ weeks</span></div>
+    <div class="row"><span class="col-lbl">Native voice</span><span class="dot s">In-house</span><span class="dot s">In-house</span><span class="dot e">Marketplace</span></div>
+    <div class="row"><span class="col-lbl">QC discipline</span><span class="dot s">Structured</span><span class="dot w">Ad-hoc</span><span class="dot e">None</span></div>
+  </div>
+</div></body></html>

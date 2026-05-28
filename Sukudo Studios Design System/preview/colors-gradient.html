@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#0F0F1A;font-family:var(--font-sans);color:#fff;}
+  .card{padding:24px;}
+  .grad-hero{height:140px;border-radius:16px;background:linear-gradient(135deg,#7C3AED 0%,#E879A8 50%,#60A5FA 100%);position:relative;overflow:hidden;}
+  .label{position:absolute;left:18px;bottom:14px;font-weight:700;font-size:14px;color:#fff;letter-spacing:0.02em;text-shadow:0 1px 6px rgba(0,0,0,0.3);}
+  .stops{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;}
+  .stop{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);}
+  .stop .chip{height:36px;}
+  .stop .meta{padding:8px 10px;background:#161623;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8A8A9A;}
+  .stop .meta b{display:block;font-family:var(--font-sans);font-weight:600;color:#fff;font-size:12px;}
+  .legend{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#A855F7;font-weight:600;margin-bottom:14px;}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#B4B4C0;display:block;margin-top:10px;}
+</style></head>
+<body><div class="card">
+  <div class="legend">Brand gradient — the visual signature</div>
+  <div class="grad-hero"><span class="label">linear-gradient(135deg, #7C3AED, #E879A8, #60A5FA)</span></div>
+  <div class="stops">
+    <div class="stop"><div class="chip" style="background:#7C3AED"></div><div class="meta"><b>0% Purple</b>#7C3AED</div></div>
+    <div class="stop"><div class="chip" style="background:#E879A8"></div><div class="meta"><b>50% Pink</b>#E879A8</div></div>
+    <div class="stop"><div class="chip" style="background:#60A5FA"></div><div class="meta"><b>100% Blue</b>#60A5FA</div></div>
+  </div>
+</div></body></html>

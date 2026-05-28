@@ -1,0 +1,408 @@
+/* ============================================================
+   SUKUDO STUDIOS — Design System v2 (Identity C: Dark + Gradient)
+   Tokens for color, typography, spacing, radius, shadow, effects
+   ============================================================ */
+
+/* ---------- FONTS ----------
+   SF Pro Display — Apple's display sans, ships with all weights
+   used by Sukudo. Italics in Light/Thin/Ultralight/Semibold/Heavy/
+   Black are the actual italic faces — uprights of those weights
+   fall back to the nearest upright weight.
+   ----------------------------- */
+
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("fonts/SFPRODISPLAYREGULAR.OTF") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("fonts/SFPRODISPLAYMEDIUM.OTF") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("fonts/SFPRODISPLAYBOLD.OTF") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* No upright Heavy/Black OTFs supplied — italics provided.
+   These map italic faces to 800/900 for use, and act as fallback
+   if an upright is requested. */
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("fonts/SFPRODISPLAYHEAVYITALIC.OTF") format("opentype");
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("fonts/SFPRODISPLAYBLACKITALIC.OTF") format("opentype");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("fonts/SFPRODISPLAYSEMIBOLDITALIC.OTF") format("opentype");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("fonts/SFPRODISPLAYLIGHTITALIC.OTF") format("opentype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("fonts/SFPRODISPLAYTHINITALIC.OTF") format("opentype");
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("fonts/SFPRODISPLAYULTRALIGHTITALIC.OTF") format("opentype");
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ============================================================
+   TOKENS
+   ============================================================ */
+
+:root {
+  /* ---------- COLOR — Backgrounds ---------- */
+  --bg-primary:    #1A1A2E;  /* Default dark canvas */
+  --bg-secondary:  #2D2D3A;  /* Card surfaces on dark */
+  --bg-elevated:   #3A3A4A;  /* Hover / active cards */
+  --bg-light:      #FAFAFA;  /* Light-mode alternating slides */
+  --bg-light-warm: #F5F0EB;  /* Legacy warm-light (avoid unless needed) */
+
+  /* ---------- COLOR — Brand solids ---------- */
+  --purple-primary: #7C3AED;
+  --purple-deep:    #4A148C;
+  --purple-light:   #A855F7;
+  --pink-accent:    #E879A8;
+  --blue-accent:    #60A5FA;
+
+  /* ---------- COLOR — Semantic ---------- */
+  --green-success: #4ADE80;
+  --orange-warn:   #FB923C;
+  --red-error:     #EF4444;
+
+  /* ---------- COLOR — Text on dark ---------- */
+  --text-headline: #FFFFFF;
+  --text-body:     #B4B4C0;
+  --text-muted:    #6B7280;
+  --text-accent:   #A855F7;
+
+  /* ---------- COLOR — Text on light ---------- */
+  --text-headline-light: #1A1A2E;
+  --text-body-light:     #4B5563;
+
+  /* ---------- COLOR — Hairlines ---------- */
+  --hairline-on-dark:  rgba(255,255,255,0.10);
+  --hairline-on-dark-strong: rgba(255,255,255,0.18);
+  --hairline-on-light: rgba(26,26,46,0.10);
+
+  /* ---------- GRADIENTS ---------- */
+  --gradient-brand:
+    linear-gradient(135deg, #7C3AED 0%, #E879A8 50%, #60A5FA 100%);
+  --gradient-card-bg:
+    linear-gradient(135deg, rgba(124,58,237,0.40), rgba(232,121,168,0.30), rgba(96,165,250,0.20));
+  --gradient-cta:
+    linear-gradient(90deg, #7C3AED 0%, #A855F7 100%);
+  --gradient-watercolor:
+    radial-gradient(ellipse at top right, rgba(124,58,237,0.15), rgba(232,121,168,0.10), transparent 70%);
+
+  /* ---------- TYPOGRAPHY — Base ---------- */
+  --font-sans: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", system-ui, sans-serif;
+  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Weights actually shipped */
+  --fw-regular:   400;
+  --fw-medium:    500;
+  --fw-semibold:  600;
+  --fw-bold:      700;
+  --fw-heavy:     800;
+  --fw-black:     900;
+
+  /* Type scale — slide/desktop sizes (px). Use rem on web kits. */
+  --fs-display:    112px;  /* Hero brand name */
+  --fs-h1:         56px;
+  --fs-h2:         40px;
+  --fs-h3:         28px;
+  --fs-body-lg:    22px;
+  --fs-body:       18px;
+  --fs-caption:    13px;
+  --fs-stat:       140px;
+
+  --lh-tight:   1.05;
+  --lh-headline:1.15;
+  --lh-snug:    1.25;
+  --lh-body:    1.5;
+
+  --ls-display: -0.02em;
+  --ls-tight:   -0.01em;
+  --ls-cap:     0.12em;   /* All-caps section labels */
+
+  /* ---------- SPACING (4-pt scale) ---------- */
+  --space-2xs: 4px;
+  --space-xs:  8px;
+  --space-sm:  16px;
+  --space-md:  24px;
+  --space-lg:  40px;
+  --space-xl:  64px;
+  --space-2xl: 96px;
+
+  /* ---------- RADII ---------- */
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   16px;
+  --radius-lg:   24px;
+  --radius-xl:   32px;
+  --radius-full: 9999px;
+
+  /* ---------- SHADOWS / GLOW ---------- */
+  --shadow-card-light: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-card-dark:  0 8px 32px rgba(0,0,0,0.45);
+  --glow-purple:       0 0 40px rgba(124,58,237,0.30);
+  --glow-purple-strong:0 0 60px rgba(124,58,237,0.55);
+  --glow-pink:         0 0 40px rgba(232,121,168,0.30);
+
+  /* ---------- BLUR / GLASS ---------- */
+  --blur-glass: 12px;
+  --glass-fill: rgba(45,45,58,0.55);
+
+  /* ---------- MOTION ---------- */
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast:   140ms;
+  --dur-base:   220ms;
+  --dur-slow:   380ms;
+}
+
+/* ============================================================
+   SEMANTIC TYPE CLASSES
+   ============================================================ */
+
+html, body {
+  font-family: var(--font-sans);
+  color: var(--text-body);
+  background: var(--bg-primary);
+}
+
+.t-display {
+  font-family: var(--font-display);
+  font-weight: var(--fw-heavy);
+  font-size: var(--fs-display);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-display);
+  color: var(--text-headline);
+}
+
+.t-h1 {
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-headline);
+  letter-spacing: var(--ls-tight);
+  color: var(--text-headline);
+}
+
+.t-h2 {
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-headline);
+  letter-spacing: var(--ls-tight);
+  color: var(--text-headline);
+}
+
+.t-h3 {
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-snug);
+  color: var(--text-headline);
+}
+
+.t-body-lg {
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body);
+  color: var(--text-body);
+}
+
+.t-body {
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
+}
+
+.t-caption {
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-caption);
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.t-eyebrow {
+  font-weight: var(--fw-semibold);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-cap);
+  color: var(--text-accent);
+}
+
+.t-stat {
+  font-weight: var(--fw-heavy);
+  font-size: var(--fs-stat);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-display);
+  color: var(--text-headline);
+}
+
+/* Gradient-fill text treatment */
+.t-gradient {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ============================================================
+   PRIMITIVES — Cards, buttons, pills
+   ============================================================ */
+
+.sk-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--hairline-on-dark);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  color: var(--text-body);
+}
+
+.sk-card--glass {
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+          backdrop-filter: blur(var(--blur-glass));
+  border: 1px solid var(--hairline-on-dark-strong);
+}
+
+/* Gradient-bordered card — uses background-clip trick */
+.sk-card--gradient-border {
+  position: relative;
+  background: var(--bg-secondary);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  border-radius: var(--radius-md);
+}
+.sk-card--gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--gradient-brand);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+
+.sk-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  height: 48px;
+  padding: 0 var(--space-md);
+  border: 0;
+  border-radius: var(--radius-full);
+  font: var(--fw-semibold) 15px/1 var(--font-sans);
+  letter-spacing: 0;
+  color: var(--text-headline);
+  background: var(--gradient-cta);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out),
+              filter var(--dur-fast) var(--ease-out);
+}
+.sk-btn:hover { box-shadow: var(--glow-purple); filter: brightness(1.08); }
+.sk-btn:active { transform: scale(0.97); }
+
+.sk-btn--ghost {
+  background: transparent;
+  color: var(--text-headline);
+  border: 1px solid var(--hairline-on-dark-strong);
+}
+.sk-btn--ghost:hover { background: rgba(255,255,255,0.04); }
+
+.sk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--hairline-on-dark-strong);
+  background: rgba(255,255,255,0.04);
+  color: var(--text-body);
+  font: var(--fw-medium) 13px/1 var(--font-sans);
+}
+
+/* ============================================================
+   BACKGROUND TREATMENTS
+   ============================================================ */
+
+.sk-bg-primary { background: var(--bg-primary); }
+
+.sk-bg-watercolor {
+  background:
+    radial-gradient(ellipse at top right, rgba(124,58,237,0.18), transparent 60%),
+    radial-gradient(ellipse at bottom left, rgba(96,165,250,0.12), transparent 60%),
+    var(--bg-primary);
+}
+
+/* Neon cross-light — used on social posts. Two intersecting bars. */
+.sk-bg-cross-light {
+  position: relative;
+  background: var(--bg-primary);
+  overflow: hidden;
+}
+.sk-bg-cross-light::before,
+.sk-bg-cross-light::after {
+  content: "";
+  position: absolute;
+  background: linear-gradient(180deg,
+    rgba(168, 85, 247, 0) 0%,
+    rgba(168, 85, 247, 0.55) 50%,
+    rgba(168, 85, 247, 0) 100%);
+  filter: blur(28px);
+  pointer-events: none;
+}
+.sk-bg-cross-light::before { /* vertical */
+  top: -10%; bottom: -10%;
+  left: 10%; width: 6%;
+}
+.sk-bg-cross-light::after { /* horizontal */
+  left: -10%; right: -10%;
+  top: 14%; height: 6%;
+  background: linear-gradient(90deg,
+    rgba(168, 85, 247, 0) 0%,
+    rgba(168, 85, 247, 0.45) 50%,
+    rgba(168, 85, 247, 0) 100%);
+}

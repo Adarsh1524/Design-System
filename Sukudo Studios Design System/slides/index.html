@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sukudo Studios — Corporate Deck</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  deck-stage:not(:defined){visibility:hidden;}
+  html,body{margin:0;background:#000;color:#fff;font-family:var(--font-sans);}
+
+  /* ============ shared slide shell ============ */
+  section{
+    background:#1A1A2E;
+    color:#fff;
+    padding:80px 96px;
+    box-sizing:border-box;
+    overflow:hidden;
+    position:relative;
+  }
+  section.amb{
+    background:
+      radial-gradient(circle at 88% 12%, rgba(124,58,237,0.28), transparent 38%),
+      radial-gradient(circle at 8% 92%, rgba(96,165,250,0.18), transparent 40%),
+      #1A1A2E;
+  }
+
+  /* ============ chrome ============ */
+  .sg-mark{
+    position:absolute;top:48px;left:60px;height:44px;
+    filter:invert(1) brightness(1.2);z-index:5;
+  }
+  .year-badge{
+    position:absolute;top:48px;right:60px;
+    padding:10px 18px;border:1px solid rgba(255,255,255,0.18);
+    border-radius:9999px;background:rgba(255,255,255,0.04);
+    font-weight:600;font-size:14px;color:#fff;z-index:5;
+  }
+  .slide-num{
+    position:absolute;bottom:48px;right:60px;
+    font-family:ui-monospace,Menlo,monospace;font-size:13px;
+    color:rgba(255,255,255,0.35);letter-spacing:0.1em;z-index:5;
+  }
+  .slide-num b{color:#A855F7;font-weight:600;}
+  .footer-bar{
+    position:absolute;left:60px;right:60px;bottom:48px;
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;
+    padding-top:18px;border-top:1px solid rgba(255,255,255,0.12);
+    font-size:14px;color:#B4B4C0;z-index:5;
+  }
+  .footer-bar b{display:block;color:#6B7280;font-weight:500;font-size:11px;
+    letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px;}
+
+  /* ============ type ============ */
+  .eyebrow{
+    font-size:18px;font-weight:600;color:#A855F7;
+    text-transform:uppercase;letter-spacing:0.16em;
+  }
+  .display{font-size:148px;font-weight:700;line-height:0.95;letter-spacing:-0.03em;color:#fff;}
+  .h1{font-size:88px;font-weight:700;line-height:1.02;letter-spacing:-0.025em;color:#fff;margin:0;}
+  .h2{font-size:64px;font-weight:700;line-height:1.05;letter-spacing:-0.02em;color:#fff;margin:0;}
+  .h3{font-size:32px;font-weight:700;line-height:1.2;color:#fff;margin:0;letter-spacing:-0.01em;}
+  .lead{font-size:28px;line-height:1.5;color:#B4B4C0;font-weight:400;max-width:980px;}
+  .body{font-size:20px;line-height:1.55;color:#B4B4C0;font-weight:400;}
+  .body-sm{font-size:17px;line-height:1.5;color:#B4B4C0;font-weight:400;}
+  .grad{
+    background:linear-gradient(135deg,#7C3AED,#E879A8,#60A5FA);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+  }
+
+  /* ============ generic helpers ============ */
+  .content{position:relative;z-index:2;height:calc(100% - 200px);margin-top:60px;}
+  .content.full{height:calc(100% - 130px);}
+
+  /* ============ icon system ============ */
+  .ic{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+  .ic-tile{
+    width:64px;height:64px;border-radius:18px;
+    background:rgba(168,85,247,0.12);
+    border:1px solid rgba(168,85,247,0.25);
+    display:grid;place-items:center;color:#A855F7;
+  }
+  .ic-tile.grad{
+    background:linear-gradient(135deg,#7C3AED,#A855F7);
+    color:#fff;border:0;
+    box-shadow:0 0 28px rgba(124,58,237,0.45);
+  }
+  .ic-tile svg{width:30px;height:30px;}
+
+  /* ============ shared card ============ */
+  .gcard{
+    position:relative;background:#22222F;border-radius:22px;padding:32px;
+    border:1px solid transparent;background-clip:padding-box;
+  }
+  .gcard::before{
+    content:"";position:absolute;inset:0;border-radius:22px;padding:1px;
+    background:linear-gradient(135deg,rgba(124,58,237,0.85),rgba(232,121,168,0.6),rgba(96,165,250,0.5));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
+  }
+  .plain-card{
+    background:#22222F;border-radius:22px;padding:32px;
+    border:1px solid rgba(255,255,255,0.08);
+  }
+</style>
+</head>
+<body>
+
+<!-- shared icon library -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><line x1="6" y1="18" x2="18" y2="6"/><polyline points="9 6 18 6 18 15"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="14 3 14 9 20 9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="9" y1="22" x2="15" y2="22"/></symbol>
+    <symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 10.5a2.5 2.5 0 1 0 0 3"/><path d="M17 10.5a2.5 2.5 0 1 0 0 3"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></symbol>
+    <symbol id="i-mix" viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="9"/><line x1="6" y1="15" x2="6" y2="21"/><line x1="12" y1="3" x2="12" y2="13"/><line x1="12" y1="19" x2="12" y2="21"/><line x1="18" y1="3" x2="18" y2="7"/><line x1="18" y1="13" x2="18" y2="21"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="16" r="2"/><circle cx="18" cy="10" r="2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></symbol>
+    <symbol id="i-clapper" viewBox="0 0 24 24"><path d="M21 11H3v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V11z"/><path d="M3 11l2.2-5.4A1 1 0 0 1 6.1 5h11.8a1 1 0 0 1 .9.6L21 11"/><line x1="8" y1="5" x2="6" y2="11"/><line x1="13" y1="5" x2="11" y2="11"/><line x1="18" y1="5" x2="16" y2="11"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  </defs>
+</svg>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- ============ 1. TITLE ============ -->
+  <section class="amb" data-label="Title">
+    <img class="sg-mark" src="../assets/logo-monogram.svg" alt="">
+    <span class="year-badge">2026</span>
+
+    <!-- big decorative monogram on right -->
+    <div style="position:absolute;right:-120px;top:50%;transform:translateY(-50%);width:900px;height:900px;pointer-events:none;">
+      <img src="../assets/logo-monogram.svg" alt=""
+        style="position:absolute;inset:0;width:100%;height:100%;filter:invert(1) brightness(1.2);opacity:0.06;"/>
+      <img src="../assets/logo-monogram.svg" alt=""
+        style="position:absolute;left:50%;top:50%;width:560px;height:560px;transform:translate(-50%,-50%);
+               filter:drop-shadow(0 0 80px rgba(168,85,247,0.6));
+               -webkit-mask:url(../assets/logo-monogram.svg) center/contain no-repeat;
+                       mask:url(../assets/logo-monogram.svg) center/contain no-repeat;
+               background:linear-gradient(135deg,#7C3AED 0%,#E879A8 50%,#60A5FA 100%);
+               opacity:0.9;
+               content-visibility:auto;"/>
+      <div style="position:absolute;left:50%;top:50%;width:560px;height:560px;transform:translate(-50%,-50%);
+                  background:linear-gradient(135deg,#7C3AED,#E879A8,#60A5FA);
+                  -webkit-mask:url(../assets/logo-monogram.svg) center/contain no-repeat;
+                          mask:url(../assets/logo-monogram.svg) center/contain no-repeat;
+                  filter:drop-shadow(0 0 60px rgba(168,85,247,0.4));"></div>
+    </div>
+
+    <div style="position:absolute;left:100px;top:50%;transform:translateY(-50%);max-width:1000px;">
+      <div class="eyebrow" style="margin-bottom:24px;">Welcome to</div>
+      <div class="display"><span class="grad">Sukudo</span><br/>Studios</div>
+      <p class="lead" style="margin:48px 0 0;max-width:780px;">
+        Go global with <span style="color:#fff;font-weight:500;">dubbing, subtitles &amp; localization</span> in
+        <span class="grad" style="font-weight:700;">40+ languages</span>.
+      </p>
+    </div>
+
+    <div class="footer-bar">
+      <div><b>Corporate Deck</b>2026</div>
+      <div><b>Website</b>www.sukudostudios.com</div>
+      <div><b>E-mail</b>business@sukudostudios.com</div>
+    </div>
+  </section>
+
+  <!-- ============ 2. ABOUT ============ -->
+  <section data-label="About">
+    <img class="sg-mark" src="../assets/logo-monogram.svg" alt="">
+    <span class="year-badge">2026</span>
+    <span class="slide-num"><b>02</b> / 09  About</span>
+
+    <div style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:80px;align-items:center;height:100%;padding:60px 0 0;">
+      <div>
+        <div class="eyebrow">About Sukudo Studios</div>
+        <h1 class="h1" style="margin-top:24px;">
+          A <span class="grad">premium<br/>localization partner</span>,<br/>built for volume.
+        </h1>
+        <p class="lead" style="margin-top:36px;">
+          We help micro-drama apps, OTTs, YouTubers, and production houses scale releases — with clear timelines, consistent QC, and quick revision loops.
+        </p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+        <div class="gcard"><div class="ic-tile"><svg class="ic"><use href="#i-clock"/></svg></div>
+          <div class="eyebrow" style="margin-top:24px;font-size:13px;">Founded</div>
+          <div style="font-size:72px;font-weight:700;color:#fff;line-height:1;letter-spacing:-0.03em;margin-top:8px;">2017</div></div>
+        <div class="gcard"><div class="ic-tile"><svg class="ic"><use href="#i-users"/></svg></div>
+          <div class="eyebrow" style="margin-top:24px;font-size:13px;">Team</div>
+          <div style="font-size:72px;font-weight:700;color:#fff;line-height:1;letter-spacing:-0.03em;margin-top:8px;">300<span style="color:#A855F7;">+</span></div></div>
+        <div class="gcard"><div class="ic-tile grad"><svg class="ic"><use href="#i-globe"/></svg></div>
+          <div class="eyebrow" style="margin-top:24px;font-size:13px;">Languages</div>
+          <div style="font-size:72px;font-weight:700;line-height:1;letter-spacing:-0.03em;margin-top:8px;"><span class="grad">40+</span></div></div>
+        <div class="gcard"><div class="ic-tile"><svg class="ic"><use href="#i-shield"/></svg></div>
+          <div class="eyebrow" style="margin-top:24px;font-size:13px;">Certified</div>
+          <div style="font-size:38px;font-weight:700;color:#fff;line-height:1.1;margin-top:8px;letter-spacing:-0.01em;">TPN-secure<br/>workflows</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. WHO WE SERVE ============ -->
+  <section data-label="Who We Serve">
+    <img class="sg-mark" src="../assets/logo-monogram.svg" alt="">
+    <span class="year-badge">2026</span>
+    <span class="slide-num"><b>03</b> / 09  Who We Serve</span>
+
+    <div class="content full">
+      <div class="eyebrow">Who We Serve</div>
+      <h2 class="h2" style="margin-top:18px;max-width:1500px;">
+        Built for teams shipping content at <span class="grad">speed</span>.
+      </h2>
+
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:80px;">
+        <div class="plain-card" style="min-height:340px;display:flex;flex-direction:column;">
+          <div class="ic-tile grad"><svg class="ic"><use href="#i-tv"/></svg></div>
+          <div style="font-size:13px;font-weight:700;color:#A855F7;letter-spacing:0.16em;margin-top:32px;">01</div>
+          <div class="h3" style="margin-top:14px;font-size:24px;">Micro / Vertical Drama Platforms</div>
+          <p class="body-sm" style="margin:14px 0 0;">High-volume episodic drops · multi-language release support · tight timelines &amp; repeatable QC.</p>
+          <svg class="ic" style="margin-top:auto;align-self:flex-end;color:#A855F7;width:24px;height:24px;"><use href="#i-arrow"/></svg>
+        </div>
+        <div class="plain-card" style="min-height:340px;display:flex;flex-direction:column;">
+          <div class="ic-tile grad"><svg class="ic"><use href="#i-film"/></svg></div>
+          <div style="font-size:13px;font-weight:700;color:#A855F7;letter-spacing:0.16em;margin-top:32px;">02</div>
+          <div class="h3" style="margin-top:14px;font-size:24px;">OTT Platforms &amp; Studios</div>
+          <p class="body-sm" style="margin:14px 0 0;">Series localization at scale · platform-ready deliverables · structured secure approvals.</p>
+          <svg class="ic" style="margin-top:auto;align-self:flex-end;color:#A855F7;width:24px;height:24px;"><use href="#i-arrow"/></svg>
+        </div>
+        <div class="plain-card" style="min-height:340px;display:flex;flex-direction:column;">
+          <div class="ic-tile grad"><svg class="ic"><use href="#i-yt"/></svg></div>
+          <div style="font-size:13px;font-weight:700;color:#A855F7;letter-spacing:0.16em;margin-top:32px;">03</div>
+          <div class="h3" style="margin-top:14px;font-size:24px;">YouTubers / MCNs</div>
+          <p class="body-sm" style="margin:14px 0 0;">Fast voiceover &amp; subtitles · multi-language channel expansion · thumbnail &amp; title support.</p>
+          <svg class="ic" style="margin-top:auto;align-self:flex-end;color:#A855F7;width:24px;height:24px;"><use href="#i-arrow"/></svg>
+        </div>
+        <div class="plain-card" style="min-height:340px;display:flex;flex-direction:column;">
+          <div class="ic-tile grad"><svg class="ic"><use href="#i-clapper"/></svg></div>
+          <div style="font-size:13px;font-weight:700;color:#A855F7;letter-spacing:0.16em;margin-top:32px;">04</div>
+          <div class="h3" style="margin-top:14px;font-size:24px;">Film &amp; Production Houses</div>
+          <p class="body-sm" style="margin:14px 0 0;">Dubbing + subtitles for releases · dialogue edit &amp; sound post · M&amp;E + delivery coordination.</p>
+          <svg class="ic" style="margin-top:auto;align-self:flex-end;color:#A855F7;width:24px;height:24px;"><use href="#i-arrow"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. PAIN ▸ CURE ============ -->
+  <section data-label="Pain Cure">
+    <img class="sg-mark" src="../assets/logo-monogram.svg" alt="">
+    <span class="year-badge">2026</span>
+    <span class="slide-num"><b>04</b> / 09  Why localization breaks</span>
+
+    <div class="content full">
+      <div class="eyebrow">The problem</div>
+      <h2 class="h2" style="margin-top:18px;max-width:1500px;">
+        Localization breaks at volume — <span class="grad">unless the workflow is built for it</span>.
+      </h2>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:64px;">
+
+        <!-- pain column -->
+        <div class="plain-card" style="padding:40px;border-color:rgba(239,68,68,0.2);">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div class="ic-tile" style="background:rgba(239,68,68,0.12);border-color:rgba(239,68,68,0.3);color:#EF4444;"><svg class="ic"><use href="#i-x"/></svg></div>
+            <div class="eyebrow" style="color:#EF4444;">Common breakdowns</div>
+          </div>
+          <ul style="margin:32px 0 0;padding:0;list-style:none;">
+            <li class="painrow">Delivery delays</li>
+            <li class="painrow">Inconsistent quality</li>
+            <li class="painrow">Too many revision loops</li>
+            <li class="painrow">Voice continuity issues</li>
+            <li class="painrow">Technical non-compliance</li>
+            <li class="painrow">Subtitle / caption errors</li>
+          </ul>
+        </div>
+
+        <!-- cure column -->
+        <div class="gcard" style="padding:40px;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div class="ic-tile grad"><svg class="ic"><use href="#i-check"/></svg></div>
+            <div class="eyebrow">Sukudo standards</div>
+          </div>
+          <ul style="margin:32px 0 0;padding:0;list-style:none;">
+            <li class="curerow">Predictable timelines, single accountable owner</li>
+            <li class="curerow">Structured QC for every episode</li>
+            <li class="curerow">Defined feedback loops, fast revisions</li>
+            <li class="curerow">Repeatable casting &amp; tone direction</li>
+            <li class="curerow">Spec-compliant formats, loudness, naming</li>
+            <li class="curerow">Subtitles aligned to readability &amp; timing</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <style>
+      .painrow,.curerow{position:relative;padding:14px 0 14px 36px;font-size:19px;line-height:1.4;border-top:1px solid rgba(255,255,255,0.08);}
+      .painrow:first-child,.curerow:first-child{border-top:0;}
+      .painrow{color:#B4B4C0;}
+      .painrow::before{content:"";position:absolute;left:0;top:18px;width:18px;height:18px;border-radius:50%;background:rgba(239,68,68,0.18);border:1px solid rgba(239,68,68,0.5);}
+      .painrow::after{content:"";position:absolute;left:6px;top:24px;width:6px;height:6px;background:#EF4444;border-radius:50%;}
+      .curerow{color:#fff;font-weight:500;}
+      .curerow::before{content:"";position:absolute;left:0;top:18px;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#7C3AED,#A855F7);box-shadow:0 0 10px rgba(168,85,247,0.6);}
+      .curerow::after{content:"✓";position:absolute;left:0;top:17px;width:18px;height:18px;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;}
+    </style>
+  </section>
+
+  <!-- ============ 5. WHY SUKUDO (6 cards) ============ -->
+  <section data-label="Why Sukudo">
+    <img class="sg-mark" src="../assets/logo-monogram.svg" alt="">
+    <span class="year-badge">2026</span>
+    <span class="slide-num"><b>05</b> / 09  Why Sukudo</span>
+
+    <div class="content full">
+      <div class="eyebrow">Why Sukudo Studios</div>
+      <h2 class="h2" style="margin-top:18px;">Six reasons content teams <span class="grad">stay</span>.</h2>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px;">
+        <div class="gcard why">
+          <div class="ic-tile"><svg class="ic"><use href="#i-zap"/></svg></div>
+          <h4>High volume,<br/>fast delivery</h4>
+          <p>3–5 day turnaround on episodes — depending on volume.</p>
+        </div>
+        <div class="gcard why">
+          <div class="ic-tile"><svg class="ic"><use href="#i-refresh"/></svg></div>
+          <h4>Hassle-free<br/>revisions</h4>
+          <p>Errors and tweaks resolved rapidly without long back-and-forth.</p>
+        </div>
+        <div class="gcard why">
+          <div class="ic-tile"><svg class="ic"><use href="#i-star"/></svg></div>
+          <h4>Premium quality,<br/>accessible pricing</h4>
+          <p>Studio-grade output while staying budget-friendly and transparent.</p>
+        </div>
+        <div class="gcard why">
+          <div class="ic-tile"><svg class="ic"><use href="#i-users"/></svg></div>
+          <h4>Human, in-house<br/>dubbing team</h4>
+          <p>Voice artists, writers, engineers under one roof — emotions intact.</p>
+        </div>
+        <div class="gcard why">
+          <div class="ic-tile"><svg class="ic"><use href="#i-globe"/></svg></div>
+          <h4>Deep localisation,<br/>not just translation</h4>
+          <p>Slang, cultural references, natural dialogue tailored for each market.</p>
+        </div>
+        <div class="gcard why">
+          <div class="ic-tile"><svg class="ic"><use href="#i-shield"/></svg></div>
+          <h4>TPN-certified<br/>&amp; secure</h4>
+          <p>Trusted, professional workflows for sensitive unreleased content.</p>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .why{padding:28px;min-height:220px;display:flex;flex-direction:column;gap:18px;}
+      .why h4{margin:0;font-size:22px;font-weight:700;color:#fff;line-height:1.2;letter-spacing:-0.01em;}
+      .why p{margin:auto 0 0;font-size:15px;line-height:1.5;color:#B4B4C0;}
+    </style>
+  </section>
+
+  <!-- ============ 6. PIPELINE ============ -->
+  <section data-label="Pipeline">
+    <img class="sg-mark" src="../assets/logo-monogram.svg" alt="">
+    <span class="year-badge">2026</span>
+    <span class="slide-num"><b>06</b> / 09  Pipeline</span>
+
+    <div class="content full">
+      <div class="eyebrow">How we deliver</div>
+      <h2 class="h2" style="margin-top:18px;">From your content <span class="grad">to delivery</span>, on rails.</h2>
+
+      <div class="gcard" style="margin-top:80px;padding:64px 56px;">
+        <div class="prail">
+          <div class="pstep cap start">
+            <div class="pnode"><svg class="ic" style="stroke:#fff;fill:#fff;"><use href="#i-play"/></svg></div>
+            <div class="plbl">Your<br/>Content</div>
+          </div>
+          <div class="pseg start"></div>
+
+          <div class="pstep"><div class="pnode"><svg class="ic"><use href="#i-doc"/></svg></div><div class="plbl">Script</div></div>
+          <div class="pseg"></div>
+
+          <div class="pstep"><div class="pnode"><svg class="ic"><use href="#i-mic"/></svg></div><div class="plbl">Dubbing</div></div>
+          <div class="pseg"></div>
+
+          <div class="pstep"><div class="pnode"><svg class="ic"><use href="#i-cc"/></svg></div><div class="plbl">Subtitling</div></div>
+          <div class="pseg"></div>
+
+          <div class="pstep"><div class="pnode"><svg class="ic"><use href="#i-edit"/></svg></div><div class="plbl">Editing</div></div>
+          <div class="pseg"></div>
+
+          <div class="pstep"><div class="pnode"><svg class="ic"><use href="#i-mix"/></svg></div><div class="plbl">Mix &amp; Master</div></div>
+          <div class="pseg"></div>
+
+          <div class="pstep"><div class="pnode"><svg class="ic"><use href="#i-shield"/></svg></div><div class="plbl">QC</div></div>
+          <div class="pseg end"></div>
+
+          <div class="pstep cap end">
+            <div class="pnode"><svg class="ic" style="stroke:#fff;"><use href="#i-send"/></svg></div>
+            <div class="plbl">Delivery</div>
+          </div>
+        </div>
+
+        <div style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(255,255,255,0.1);display:grid;grid-template-columns:repeat(3,1fr);gap:32px;">
+          <div><div class="eyebrow" style="font-size:12px;">End-to-End</div><p class="body-sm" style="margin-top:8px;color:#fff;">Script → Dubbing/Subtitles → QC → Final Delivery</p></div>
+          <div><div class="eyebrow" style="font-size:12px;">Or Modular</div><p class="body-sm" style="margin-top:8px;color:#fff;">Only dubbing / subtitles / localization / sound post</p></div>
+          <div><div class="eyebrow" style="font-size:12px;">Turnaround</div><p class="body-sm" style="margin-top:8px;color:#fff;"><span class="grad" style="font-weight:700;">3–5 days</span> on episodes, by volume</p></div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .prail{display:grid;grid-template-columns:auto repeat(6, 1fr) auto;align-items:center;}
+      .pseg{height:2px;background:linear-gradient(90deg,rgba(168,85,247,0.45),rgba(168,85,247,0.85));margin:0 -2px;}
+      .pseg.end{background:linear-gradient(90deg,rgba(168,85,247,0.85),rgba(96,165,250,0.85));}
+      .pseg.start{background:linear-gradient(90deg,rgba(124,58,237,0.85),rgba(168,85,247,0.45));}
+      .pstep{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;}
+      .pnode{width:80px;height:80px;border-radius:22px;background:#22222F;border:1px solid rgba(255,255,255,0.14);display:grid;place-items:center;color:#fff;}
+      .pnode svg{width:36px;height:36px;}
+      .plbl{font-size:15px;color:#B4B4C0;font-weight:500;line-height:1.25;}
+      .pstep.cap .pnode{width:104px;height:104px;border-radius:28px;background:linear-gradient(135deg,#7C3AED,#A855F7);border:0;box-shadow:0 0 36px rgba(124,58,237,0.6);}
+      .pstep.cap.end .pnode{background:linear-gradient(135deg,#A855F7,#60A5FA);box-shadow:0 0 36px rgba(96,165,250,0.55);}
+      .pstep.cap .pnode svg{width:44px;height:44px;}
+      .pstep.cap .plbl{font-size:16px;font-weight:700;color:#fff;}
+    </style>
+  </section>
+
+  <!-- ============ 7. LANGUAGES ============ -->
+  <section data-label="Languages">
+    <img class="sg-mark" src="../assets/logo-monogram.svg" alt="">
+    <span class="year-badge">2026</span>
+    <span class="slide-num"><b>07</b> / 09  Languages</span>
+
+    <!-- decorative big globe -->
+    <div style="position:absolute;right:-260px;top:50%;transform:translateY(-50%);width:880px;height:880px;pointer-events:none;opacity:0.18;">
+      <svg viewBox="0 0 100 100" style="width:100%;height:100%;stroke:#A855F7;fill:none;stroke-width:0.4;">
+        <circle cx="50" cy="50" r="48"/>
+        <ellipse cx="50" cy="50" rx="48" ry="20"/>
+        <ellipse cx="50" cy="50" rx="48" ry="32"/>
+        <ellipse cx="50" cy="50" rx="20" ry="48"/>
+        <ellipse cx="50" cy="50" rx="32" ry="48"/>
+        <line x1="2" y1="50" x2="98" y2="50"/>
+        <line x1="50" y1="2" x2="50" y2="98"/>
+      </svg>
+    </div>
+
+    <div class="content full" style="position:relative;z-index:3;">
+      <div class="eyebrow">Coverage</div>
+      <h2 class="h2" style="margin-top:18px;"><span class="grad">40+ languages</span>, Indian + global.</h2>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:64px;">
+        <div class="gcard" style="padding:36px;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div class="ic-tile grad"><svg class="ic"><use href="#i-mic"/></svg></div>
+            <div class="eyebrow">Dubbing</div>
+          </div>
+          <div class="lgrid" style="margin-top:28px;">
+            <span>Hindi</span><span>Tamil</span><span>Telugu</span><span>Bengali</span>
+            <span>English</span><span>Spanish</span><span>Portuguese</span><span>French</span>
+            <span>German</span><span>Russian</span><span>Chinese</span><span>Japanese</span>
+            <span>Korean</span><span>Arabic</span><span>Polish</span><span>Vietnamese</span>
+            <span>Turkish</span><span>Italian</span><span>Indonesian</span><span>Filipino</span>
+          </div>
+        </div>
+        <div class="plain-card" style="padding:36px;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div class="ic-tile"><svg class="ic"><use href="#i-cc"/></svg></div>
+            <div class="eyebrow">Subtitling &amp; proof reading</div>
+          </div>
+          <div class="lgrid" style="margin-top:28px;">
+            <span>Hindi</span><span>Portuguese</span><span>Japanese</span><span>Polish</span>
+            <span>Spanish</span><span>German</span><span>French</span><span>Korean</span>
+            <span>Turkish</span><span>Chinese</span><span>Vietnamese</span><span>Italian</span>
+            <span>Indonesian</span><span>Filipino</span><span>Ukrainian</span><span>Dutch</span>
+            <span>Romanian</span><span>Finnish</span><span>Norwegian</span><span>Hebrew</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .lgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+      .lgrid span{padding:13px 12px;border-radius:9999px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.03);font-size:15px;font-weight:500;color:#fff;text-align:center;}
+    </style>
+  </section>
+
+  <!-- ============ 8. LEADERSHIP ============ -->
+  <section data-label="Leadership">
+    <img class="sg-mark" src="../assets/logo-monogram.svg" alt="">
+    <span class="year-badge">2026</span>
+    <span class="slide-num"><b>08</b> / 09  Leadership</span>
+
+    <div class="content full">
+      <div class="eyebrow">Our leadership</div>
+      <h2 class="h2" style="margin-top:18px;">The people behind the studio.</h2>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:80px;">
+        <div class="gcard leader">
+          <div class="avatar">PS</div>
+          <div class="grow"></div>
+          <h4>Prashant<br/>Srivastava</h4>
+          <p>CEO, Founder</p>
+        </div>
+        <div class="plain-card leader">
+          <div class="avatar plain">HK</div>
+          <div class="grow"></div>
+          <h4>Harpreet<br/>Kaur</h4>
+          <p>COO</p>
+        </div>
+        <div class="plain-card leader">
+          <div class="avatar plain">RP</div>
+          <div class="grow"></div>
+          <h4>Ravindar<br/>Pal</h4>
+          <p>Managing Director</p>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .leader{padding:48px;display:flex;flex-direction:column;min-height:480px;}
+      .leader .avatar{width:96px;height:96px;border-radius:28px;background:linear-gradient(135deg,#7C3AED,#E879A8,#60A5FA);display:grid;place-items:center;font-size:34px;font-weight:700;color:#fff;letter-spacing:-0.02em;box-shadow:0 0 32px rgba(168,85,247,0.45);}
+      .leader .avatar.plain{background:#2D2D3A;border:1px solid rgba(255,255,255,0.14);color:#A855F7;box-shadow:none;}
+      .leader .grow{flex:1;}
+      .leader h4{margin:0 0 12px;font-size:36px;font-weight:700;color:#fff;line-height:1.1;letter-spacing:-0.02em;}
+      .leader p{margin:0;font-size:14px;color:#A855F7;font-weight:600;text-transform:uppercase;letter-spacing:0.16em;}
+    </style>
+  </section>
+
+  <!-- ============ 9. CLOSING ============ -->
+  <section class="amb" data-label="Closing">
+    <img class="sg-mark" src="../assets/logo-monogram.svg" alt="">
+    <span class="year-badge">2026</span>
+
+    <!-- decorative monogram gradient cluster bottom-right -->
+    <div style="position:absolute;right:-150px;bottom:-150px;width:800px;height:800px;pointer-events:none;">
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,#7C3AED,#E879A8,#60A5FA);-webkit-mask:url(../assets/logo-monogram.svg) center/contain no-repeat;mask:url(../assets/logo-monogram.svg) center/contain no-repeat;filter:drop-shadow(0 0 90px rgba(168,85,247,0.5));opacity:0.85;"></div>
+    </div>
+
+    <div style="position:absolute;left:96px;top:50%;transform:translateY(-50%);max-width:1000px;">
+      <div class="eyebrow">Thank you</div>
+      <h1 class="display" style="font-size:128px;margin-top:24px;"><span class="grad">Let's go<br/>global</span><br/>together.</h1>
+      <p class="lead" style="margin:40px 0 0;max-width:760px;">We look forward to collaborating and building long-term value together.</p>
+
+      <div style="display:flex;gap:14px;margin-top:48px;flex-wrap:wrap;">
+        <a href="mailto:business@sukudostudios.com" style="display:inline-flex;align-items:center;gap:12px;height:64px;padding:0 30px;border-radius:9999px;background:linear-gradient(90deg,#7C3AED,#A855F7);color:#fff;font:700 18px/1 var(--font-sans);text-decoration:none;box-shadow:0 0 44px rgba(124,58,237,0.5);">
+          <svg class="ic" style="width:22px;height:22px;stroke:#fff;"><use href="#i-play"/></svg>
+          Click to see samples
+        </a>
+        <a href="mailto:business@sukudostudios.com" style="display:inline-flex;align-items:center;gap:12px;height:64px;padding:0 28px;border-radius:9999px;background:transparent;border:1px solid rgba(255,255,255,0.2);color:#fff;font:600 17px/1 var(--font-sans);text-decoration:none;">
+          <svg class="ic" style="width:20px;height:20px;color:#A855F7;"><use href="#i-mail"/></svg>
+          business@sukudostudios.com
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <div><b>Email</b>business@sukudostudios.com</div>
+      <div><b>Phone</b>+91 9717 101 720</div>
+      <div><b>Website</b>www.sukudostudios.com</div>
+    </div>
+  </section>
+
+</deck-stage>
+
+<script src="deck-stage.js"></script>
+</body>
+</html>

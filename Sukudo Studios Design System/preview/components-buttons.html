@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:#1A1A2E;font-family:var(--font-sans);color:#fff;}
+  .card{padding:28px;}
+  .legend{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#A855F7;font-weight:600;margin-bottom:18px;}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border:0;border-radius:9999px;font:600 15px/1 var(--font-sans);color:#fff;cursor:pointer;background:linear-gradient(90deg,#7C3AED,#A855F7);}
+  .btn:hover{box-shadow:0 0 40px rgba(124,58,237,0.3);filter:brightness(1.08);}
+  .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.18);}
+  .btn-pill{height:36px;padding:0 16px;font-size:13px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.18);color:#B4B4C0;}
+  .btn-icon{width:48px;padding:0;justify-content:center;}
+  .caption{margin-top:18px;font-size:11px;color:#6B7280;line-height:1.5;}
+</style></head>
+<body><div class="card">
+  <div class="legend">Buttons & pills</div>
+  <div class="row">
+    <button class="btn">Book a sample dub</button>
+    <button class="btn btn-ghost">See pricing</button>
+    <button class="btn btn-icon" aria-label="play">▶</button>
+    <span class="btn btn-pill">▸ 48h TAT</span>
+    <span class="btn btn-pill">50+ Languages</span>
+  </div>
+  <div class="caption">Primary uses gradient-cta (90deg purple). Ghost is hairline-on-dark. Pills are always full-radius, height 32–36px, 13px medium.</div>
+</div></body></html>
